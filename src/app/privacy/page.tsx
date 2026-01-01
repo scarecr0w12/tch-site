@@ -13,7 +13,7 @@ export default function PrivacyPage() {
       <section className="bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-white py-16">
         <Container>
           <div className="text-center max-w-3xl mx-auto">
-            <h1 className="text-4xl md:text-5xl font-bold mb-4">Privacy Policy</h1>
+            <h1 className="text-4xl md:text-5xl font-bold mb-4 text-white">Privacy Policy</h1>
             <p className="text-gray-300">Last updated: January 1, 2024</p>
           </div>
         </Container>

@@ -32,7 +32,7 @@ export default function AboutPage() {
       <section className="bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-white py-20">
         <Container>
           <div className="text-center max-w-3xl mx-auto">
-            <h1 className="text-4xl md:text-5xl font-bold mb-6">About The Core Hosting</h1>
+            <h1 className="text-4xl md:text-5xl font-bold mb-6 text-white">About The Core Hosting</h1>
             <p className="text-xl text-gray-300">
               We&apos;re passionate about providing reliable, fast, and secure hosting solutions 
               that help businesses and individuals succeed online.

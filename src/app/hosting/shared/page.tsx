@@ -25,7 +25,7 @@ export default function SharedHostingPage() {
       <section className="bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-white py-20">
         <Container>
           <div className="text-center max-w-3xl mx-auto">
-            <h1 className="text-4xl md:text-5xl font-bold mb-6">Shared Hosting</h1>
+            <h1 className="text-4xl md:text-5xl font-bold mb-6 text-white">Shared Hosting</h1>
             <p className="text-xl text-gray-300 mb-8">
               Ground floor hosting services, perfect for your first website. Get started with reliable, 
               affordable hosting that grows with your needs.

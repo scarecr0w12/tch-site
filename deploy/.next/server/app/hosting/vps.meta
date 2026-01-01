@@ -1,0 +1,16 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/hosting/layout,_N_T_/hosting/vps/layout,_N_T_/hosting/vps/page,_N_T_/hosting/vps"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/hosting/vps/__PAGE__",
+    "/hosting/vps",
+    "/hosting",
+    "/_index",
+    "/_head"
+  ]
+}

@@ -1,0 +1,11 @@
+# *
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+
+# Host
+Host: https://www.thecorehosting.net
+
+# Sitemaps
+Sitemap: https://www.thecorehosting.net/sitemap.xml

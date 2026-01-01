@@ -5,9 +5,13 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:static": "NEXT_OUTPUT=export next build",
     "postbuild": "next-sitemap",
     "start": "next start",
-    "lint": "eslint"
+    "start:standalone": "node .next/standalone/server.js",
+    "lint": "eslint",
+    "deploy:prepare": "npm run build && npm run deploy:package",
+    "deploy:package": "node scripts/prepare-deploy.js"
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.1",

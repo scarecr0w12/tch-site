@@ -7,7 +7,7 @@ export function CTASection() {
     <section className="py-20 bg-gradient-to-r from-primary to-secondary">
       <Container>
         <div className="text-center text-white">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">
+          <h2 className="text-3xl md:text-4xl font-bold mb-4 text-white">
             Ready to Get Started?
           </h2>
           <p className="text-xl text-white/90 max-w-2xl mx-auto mb-8">

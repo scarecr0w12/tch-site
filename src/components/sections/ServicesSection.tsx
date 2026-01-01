@@ -92,10 +92,10 @@ export function ServicesSection() {
               >
                 <service.icon className="h-6 w-6 text-white" />
               </div>
-              <h3 className="text-lg font-semibold mb-2 group-hover:text-primary transition-colors">
+              <h3 className="text-lg font-semibold mb-2 text-white group-hover:text-blue-400 transition-colors">
                 {service.title}
               </h3>
-              <p className="text-gray-400 text-sm">{service.description}</p>
+              <p className="text-gray-300 text-sm">{service.description}</p>
             </Link>
           ))}
         </div>

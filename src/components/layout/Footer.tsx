@@ -50,7 +50,7 @@ export function Footer() {
 
             {/* Quick Links */}
             <div>
-              <h3 className="text-lg font-semibold mb-4">Quick Links</h3>
+              <h3 className="text-lg font-semibold mb-4 text-white">Quick Links</h3>
               <ul className="space-y-3">
                 {FOOTER_LINKS.quickLinks.map((link) => (
                   <li key={link.name}>
@@ -64,7 +64,7 @@ export function Footer() {
 
             {/* Services */}
             <div>
-              <h3 className="text-lg font-semibold mb-4">Services</h3>
+              <h3 className="text-lg font-semibold mb-4 text-white">Services</h3>
               <ul className="space-y-3">
                 {FOOTER_LINKS.services.map((link) => (
                   <li key={link.name}>
@@ -78,7 +78,7 @@ export function Footer() {
 
             {/* Newsletter */}
             <div>
-              <h3 className="text-lg font-semibold mb-4">Newsletter</h3>
+              <h3 className="text-lg font-semibold mb-4 text-white">Newsletter</h3>
               <form className="space-y-3">
                 <div className="relative">
                   <input

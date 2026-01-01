@@ -70,7 +70,7 @@ export default async function BlogPostPage({ params }: Props) {
             <ArrowLeft className="h-4 w-4" />
             Back to Blog
           </Link>
-          <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6">{post.title}</h1>
+          <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 text-white">{post.title}</h1>
           <div className="flex flex-wrap items-center gap-6 text-gray-300">
             <span className="inline-flex items-center gap-2">
               <User className="h-4 w-4" />
