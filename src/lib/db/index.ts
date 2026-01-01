@@ -1,4 +1,4 @@
-import Database from 'better-sqlite3';
+import fs from 'fs';
 import path from 'path';
 
 interface ContactSubmission {
@@ -9,118 +9,97 @@ interface ContactSubmission {
   message: string;
 }
 
-// Get database path from environment or use default
-const dbPath = process.env.DATABASE_PATH || path.join(process.cwd(), 'data', 'contacts.db');
+interface StoredSubmission extends ContactSubmission {
+  id: number;
+  created_at: string;
+  read_at: string | null;
+  replied_at: string | null;
+}
+
+interface ContactsData {
+  nextId: number;
+  submissions: StoredSubmission[];
+}
+
+// Get data file path from environment or use default
+const dataPath = process.env.DATABASE_PATH || path.join(process.cwd(), 'data', 'contacts.json');
 
 // Ensure data directory exists
-function ensureDataDir() {
-  const fs = require('fs');
-  const dir = path.dirname(dbPath);
+function ensureDataDir(): void {
+  const dir = path.dirname(dataPath);
   if (!fs.existsSync(dir)) {
     fs.mkdirSync(dir, { recursive: true });
   }
 }
 
-// Initialize database with schema
-function initializeDatabase(): Database.Database {
+// Read data from JSON file
+function readData(): ContactsData {
   ensureDataDir();
-  const db = new Database(dbPath);
-  
-  // Create contacts table if it doesn't exist
-  db.exec(`
-    CREATE TABLE IF NOT EXISTS contact_submissions (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      name TEXT NOT NULL,
-      email TEXT NOT NULL,
-      phone TEXT,
-      subject TEXT NOT NULL,
-      message TEXT NOT NULL,
-      created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-      read_at DATETIME,
-      replied_at DATETIME
-    )
-  `);
-
-  // Create index on email for faster lookups
-  db.exec(`
-    CREATE INDEX IF NOT EXISTS idx_contact_email ON contact_submissions(email)
-  `);
-
-  return db;
+  try {
+    if (fs.existsSync(dataPath)) {
+      const content = fs.readFileSync(dataPath, 'utf-8');
+      return JSON.parse(content);
+    }
+  } catch (error) {
+    console.error('Error reading contacts data:', error);
+  }
+  return { nextId: 1, submissions: [] };
 }
 
-// Get database instance (singleton pattern)
-let dbInstance: Database.Database | null = null;
-
-function getDatabase(): Database.Database {
-  if (!dbInstance) {
-    dbInstance = initializeDatabase();
-  }
-  return dbInstance;
+// Write data to JSON file
+function writeData(data: ContactsData): void {
+  ensureDataDir();
+  fs.writeFileSync(dataPath, JSON.stringify(data, null, 2), 'utf-8');
 }
 
 // Save a contact form submission
 export async function saveContactSubmission(data: ContactSubmission): Promise<number> {
-  const db = getDatabase();
-  
-  const stmt = db.prepare(`
-    INSERT INTO contact_submissions (name, email, phone, subject, message)
-    VALUES (?, ?, ?, ?, ?)
-  `);
-  
-  const result = stmt.run(data.name, data.email, data.phone, data.subject, data.message);
-  return result.lastInsertRowid as number;
+  const contactsData = readData();
+
+  const newSubmission: StoredSubmission = {
+    id: contactsData.nextId,
+    ...data,
+    created_at: new Date().toISOString(),
+    read_at: null,
+    replied_at: null,
+  };
+
+  contactsData.submissions.unshift(newSubmission);
+  contactsData.nextId += 1;
+
+  writeData(contactsData);
+  return newSubmission.id;
 }
 
 // Get all contact submissions (for admin purposes)
-export async function getContactSubmissions(limit = 50, offset = 0) {
-  const db = getDatabase();
-  
-  const stmt = db.prepare(`
-    SELECT * FROM contact_submissions
-    ORDER BY created_at DESC
-    LIMIT ? OFFSET ?
-  `);
-  
-  return stmt.all(limit, offset);
+export async function getContactSubmissions(limit = 50, offset = 0): Promise<StoredSubmission[]> {
+  const contactsData = readData();
+  return contactsData.submissions.slice(offset, offset + limit);
 }
 
 // Mark a submission as read
 export async function markSubmissionAsRead(id: number): Promise<void> {
-  const db = getDatabase();
-  
-  const stmt = db.prepare(`
-    UPDATE contact_submissions
-    SET read_at = CURRENT_TIMESTAMP
-    WHERE id = ?
-  `);
-  
-  stmt.run(id);
+  const contactsData = readData();
+  const submission = contactsData.submissions.find(s => s.id === id);
+  if (submission) {
+    submission.read_at = new Date().toISOString();
+    writeData(contactsData);
+  }
 }
 
 // Mark a submission as replied
 export async function markSubmissionAsReplied(id: number): Promise<void> {
-  const db = getDatabase();
-  
-  const stmt = db.prepare(`
-    UPDATE contact_submissions
-    SET replied_at = CURRENT_TIMESTAMP
-    WHERE id = ?
-  `);
-  
-  stmt.run(id);
+  const contactsData = readData();
+  const submission = contactsData.submissions.find(s => s.id === id);
+  if (submission) {
+    submission.replied_at = new Date().toISOString();
+    writeData(contactsData);
+  }
 }
 
 // Get unread submissions count
 export async function getUnreadCount(): Promise<number> {
-  const db = getDatabase();
-  
-  const stmt = db.prepare(`
-    SELECT COUNT(*) as count FROM contact_submissions
-    WHERE read_at IS NULL
-  `);
-  
-  const result = stmt.get() as { count: number };
-  return result.count;
+  const contactsData = readData();
+  return contactsData.submissions.filter(s => s.read_at === null).length;
 }
 
